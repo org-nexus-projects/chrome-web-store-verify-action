@@ -1,0 +1,45 @@
+name: "Chrome Web Store verify version"
+description: "Verify that the Chrome Web Store reports the expected extension version after submission."
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  publisher_id:
+    description: "Chrome Web Store publisher ID."
+    required: true
+  extension_id:
+    description: "Chrome Web Store extension ID."
+    required: true
+  expected_version:
+    description: "Extension version expected in the published or submitted revision."
+    required: true
+  service_account_client_email:
+    description: "Chrome Web Store service account client email."
+    required: true
+  service_account_private_key:
+    description: "Chrome Web Store service account private key."
+    required: true
+  poll_attempts:
+    description: "Number of fetchStatus attempts."
+    required: false
+    default: "30"
+  poll_interval_ms:
+    description: "Milliseconds between fetchStatus attempts."
+    required: false
+    default: "5000"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Verify Chrome Web Store version
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/src/main.ts"
+      env:
+        CHROME_PUBLISHER_ID: ${{ inputs.publisher_id }}
+        CHROME_EXTENSION_ID: ${{ inputs.extension_id }}
+        EXPECTED_VERSION: ${{ inputs.expected_version }}
+        CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL: ${{ inputs.service_account_client_email }}
+        CHROME_SERVICE_ACCOUNT_PRIVATE_KEY: ${{ inputs.service_account_private_key }}
+        POLL_ATTEMPTS: ${{ inputs.poll_attempts }}
+        POLL_INTERVAL_MS: ${{ inputs.poll_interval_ms }}
